@@ -1,0 +1,290 @@
+/* Général */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#333;
+    padding:20px;
+}
+
+/* En-tête */
+header{
+    background:#4CAF50;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+header h1{
+    text-align:center;
+}
+
+/* Cartes */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+/* Titres */
+h2{
+    color:#4CAF50;
+    margin-bottom:15px;
+}
+
+/* Formulaires */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input,
+select,
+textarea{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:#4CAF50;
+}
+
+/* Boutons */
+.btn{
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 10px;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.btn:hover{
+    background-color: #45a049;
+}
+
+/* Tableau */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:left;
+}
+
+table th{
+    background:#4CAF50;
+    color:white;
+}
+
+/* Messages */
+.success{
+    background:#d4edda;
+    color:#155724;
+    padding:10px;
+    border-radius:5px;
+    margin-bottom:15px;
+}
+
+.error{
+    background:#f8d7da;
+    color:#721c24;
+    padding:10px;
+    border-radius:5px;
+    margin-bottom:15px;
+}
+
+/* Liens */
+a{
+    color:#4CAF50;
+    text-decoration:none;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+.boutons-accueil{
+    margin-top: 30px;
+    text-align: center;
+}
+
+header{
+    text-align: center;
+}
+
+.banniere{
+    text-align: center;
+    margin: 20px 0;
+}
+
+.banniere img{
+    width: 60%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 15px;
+    display: block;
+    margin: 0 auto;
+}
+
+.card{
+    text-align: center;
+}
+
+.card h2{
+    text-align: center;
+}
+
+.card p{
+    text-align: center;
+}
+
+.login-container{
+    width:400px;
+    margin:40px auto;
+    padding:30px;
+    background:white;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.login-container img{
+    width:130px;
+    height:130px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+.login-container h2{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.texte-login{
+    color:#666;
+    margin-bottom:20px;
+}
+
+.login-container input[type="email"],
+.login-container input[type="password"]{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:50px;
+    box-sizing:border-box;
+}
+
+.checkbox{
+    display:block;
+    text-align:left;
+    margin-top:10px;
+}
+
+.login-container button{
+    width:100%;
+    padding:15px;
+    margin-top:20px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:50px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.login-container button:hover{
+    background:#1d4ed8;
+}
+
+.inscription{
+    margin-top:20px;
+}
+
+.inscription a{
+    color:#2563eb;
+    text-decoration:none;
+}
+
+.erreur{
+    color:red;
+    margin-bottom:15px;
+}
+.actions-formulaire{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+}
+
+.btn-annuler{
+    display:inline-block;
+    padding:12px 20px;
+    background:#e53935;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.btn-annuler:hover{
+    background:#c62828;
+}
+.card{
+    max-width:700px;
+    margin:30px auto;
+}
+
+.card label{
+    display:block;
+    font-weight:bold;
+    margin-top:15px;
+    margin-bottom:5px;
+}
+
+.card input[type="text"],
+.card input[type="date"],
+.card select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.liste-enfants{
+    margin-top:20px;
+    margin-bottom:20px;
+}
+
+.case-enfant{
+    display:block;
+    padding:8px;
+}
+
+.erreur{
+    background:#ffebee;
+    color:#c62828;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:15px;
+}
