@@ -1,290 +1,391 @@
-/* Général */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+```css
+/* ==============================
+   DESIGN GENERAL FAMIZEN
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
 
-body{
-    background:#f4f6f9;
-    color:#333;
-    padding:20px;
+body {
+    background: linear-gradient(135deg, #e0f2fe, #ecfdf5, #f0f9ff);
+    background-attachment: fixed;
+    color: #334155;
+    padding: 20px;
+    min-height: 100vh;
 }
 
-/* En-tête */
-header{
-    background:#4CAF50;
-    color:white;
-    padding:15px;
-    border-radius:10px;
-    margin-bottom:20px;
+/* ==============================
+   EN-TETE
+================================ */
+
+header {
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(15, 118, 110, 0.2);
 }
 
-header h1{
-    text-align:center;
+header h1 {
+    text-align: center;
 }
 
-/* Cartes */
-.card{
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.1);
-    margin-bottom:20px;
+/* ==============================
+   CARTES
+================================ */
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    margin: 30px auto;
+    max-width: 700px;
+    text-align: center;
+    border: 1px solid #e0f2fe;
 }
 
-/* Titres */
-h2{
-    color:#4CAF50;
-    margin-bottom:15px;
+.card h2 {
+    color: #0f766e;
+    margin-bottom: 15px;
+    text-align: center;
 }
 
-/* Formulaires */
-form{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
+.card p {
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* ==============================
+   TITRES
+================================ */
+
+h2 {
+    color: #0f766e;
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   FORMULAIRES
+================================ */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 input,
 select,
-textarea{
-    padding:10px;
-    border:1px solid #ccc;
-    border-radius:5px;
+textarea {
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #334155;
+    transition: 0.3s;
 }
 
 input:focus,
 select:focus,
-textarea:focus{
-    outline:none;
-    border-color:#4CAF50;
+textarea:focus {
+    outline: none;
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+    background: white;
 }
 
-/* Boutons */
-.btn{
+.card label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.card input[type="text"],
+.card input[type="date"],
+.card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+/* ==============================
+   BOUTONS
+================================ */
+
+.btn {
     display: inline-block;
-    padding: 10px 20px;
+    padding: 12px 22px;
     margin: 10px;
-    background-color: #4CAF50;
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
     color: white;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 8px;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
 }
 
-.btn:hover{
-    background-color: #45a049;
+.btn:hover {
+    background: #115e59;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(15, 118, 110, 0.2);
 }
 
-/* Tableau */
-table{
-    width:100%;
-    border-collapse:collapse;
-    background:white;
+/* ==============================
+   TABLEAUX
+================================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 table th,
-table td{
-    border:1px solid #ddd;
-    padding:12px;
-    text-align:left;
+table td {
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    text-align: left;
 }
 
-table th{
-    background:#4CAF50;
-    color:white;
+table th {
+    background: #0f766e;
+    color: white;
 }
 
-/* Messages */
-.success{
-    background:#d4edda;
-    color:#155724;
-    padding:10px;
-    border-radius:5px;
-    margin-bottom:15px;
+table tr:nth-child(even) {
+    background: #f0fdfa;
 }
 
-.error{
-    background:#f8d7da;
-    color:#721c24;
-    padding:10px;
-    border-radius:5px;
-    margin-bottom:15px;
+table tr:hover {
+    background: #ccfbf1;
 }
 
-/* Liens */
-a{
-    color:#4CAF50;
-    text-decoration:none;
+/* ==============================
+   MESSAGES
+================================ */
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #22c55e;
 }
 
-a:hover{
-    text-decoration:underline;
+.error,
+.erreur {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #ef4444;
 }
 
-.boutons-accueil{
+/* ==============================
+   LIENS
+================================ */
+
+a {
+    color: #0f766e;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: #14b8a6;
+    text-decoration: underline;
+}
+
+/* ==============================
+   PAGE D'ACCUEIL
+================================ */
+
+.boutons-accueil {
     margin-top: 30px;
     text-align: center;
 }
 
-header{
-    text-align: center;
-}
-
-.banniere{
+.banniere {
     text-align: center;
     margin: 20px 0;
 }
 
-.banniere img{
+.banniere img {
     width: 60%;
     max-width: 600px;
     height: auto;
     border-radius: 15px;
     display: block;
     margin: 0 auto;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
-.card{
+/* ==============================
+   CONNEXION
+================================ */
+
+.login-container {
+    width: 400px;
+    max-width: 100%;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 118, 110, 0.12);
     text-align: center;
 }
 
-.card h2{
-    text-align: center;
+.login-container img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 15px;
 }
 
-.card p{
-    text-align: center;
+.login-container h2 {
+    color: #0f766e;
+    margin-bottom: 10px;
 }
 
-.login-container{
-    width:400px;
-    margin:40px auto;
-    padding:30px;
-    background:white;
-    border-radius:25px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.2);
-    text-align:center;
-}
-
-.login-container img{
-    width:130px;
-    height:130px;
-    object-fit:cover;
-    border-radius:20px;
-    margin-bottom:15px;
-}
-
-.login-container h2{
-    color:#2563eb;
-    margin-bottom:10px;
-}
-
-.texte-login{
-    color:#666;
-    margin-bottom:20px;
+.texte-login {
+    color: #64748b;
+    margin-bottom: 20px;
 }
 
 .login-container input[type="email"],
-.login-container input[type="password"]{
-    width:100%;
-    padding:15px;
-    margin:10px 0;
-    border:1px solid #ddd;
-    border-radius:50px;
-    box-sizing:border-box;
+.login-container input[type="password"] {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 50px;
+    box-sizing: border-box;
 }
 
-.checkbox{
-    display:block;
-    text-align:left;
-    margin-top:10px;
+.checkbox {
+    display: block;
+    text-align: left;
+    margin-top: 10px;
 }
 
-.login-container button{
-    width:100%;
-    padding:15px;
-    margin-top:20px;
-    border:none;
-    background:#2563eb;
-    color:white;
-    border-radius:50px;
-    font-size:16px;
-    cursor:pointer;
+.login-container button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    color: white;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.login-container button:hover{
-    background:#1d4ed8;
+.login-container button:hover {
+    background: #115e59;
+    transform: translateY(-2px);
 }
 
-.inscription{
-    margin-top:20px;
+.inscription {
+    margin-top: 20px;
 }
 
-.inscription a{
-    color:#2563eb;
-    text-decoration:none;
+.inscription a {
+    color: #0f766e;
+    font-weight: bold;
 }
 
-.erreur{
-    color:red;
-    margin-bottom:15px;
-}
-.actions-formulaire{
-    margin-top:20px;
-    display:flex;
-    gap:10px;
-    justify-content:center;
+/* ==============================
+   BOUTON ANNULER
+================================ */
+
+.actions-formulaire {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
 }
 
-.btn-annuler{
-    display:inline-block;
-    padding:12px 20px;
-    background:#e53935;
-    color:white;
-    text-decoration:none;
-    border-radius:8px;
+.btn-annuler {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #ef4444;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
 }
 
-.btn-annuler:hover{
-    background:#c62828;
-}
-.card{
-    max-width:700px;
-    margin:30px auto;
+.btn-annuler:hover {
+    background: #b91c1c;
+    color: white;
+    text-decoration: none;
 }
 
-.card label{
-    display:block;
-    font-weight:bold;
-    margin-top:15px;
-    margin-bottom:5px;
+/* ==============================
+   LISTE DES ENFANTS
+================================ */
+
+.liste-enfants {
+    margin-top: 20px;
+    margin-bottom: 20px;
 }
 
-.card input[type="text"],
-.card input[type="date"],
-.card select{
-    width:100%;
-    padding:12px;
-    border:1px solid #ccc;
-    border-radius:8px;
+.case-enfant {
+    display: block;
+    padding: 8px;
 }
 
-.liste-enfants{
-    margin-top:20px;
-    margin-bottom:20px;
-}
+/* ==============================
+   RESPONSIVE
+================================ */
 
-.case-enfant{
-    display:block;
-    padding:8px;
-}
+@media screen and (max-width: 600px) {
 
-.erreur{
-    background:#ffebee;
-    color:#c62828;
-    padding:10px;
-    border-radius:8px;
-    margin-bottom:15px;
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .login-container {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .banniere img {
+        width: 100%;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    table th,
+    table td {
+        padding: 8px;
+    }
+
+    .actions-formulaire {
+        flex-wrap: wrap;
+    }
 }
+```
