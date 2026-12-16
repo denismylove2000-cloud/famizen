@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . '/fonctions.php';
 $user = utilisateur_connecte($db);
@@ -24,7 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $texte = champ('texte');
     $valide = $texte !== '' && mb_strlen($texte) <= 100;
 
-    if ($action === 'ajouter_famille' && $valide) {
+    if ($action === 'choisir_famille') {
+        $req = lancer($db, 'SELECT id FROM familles WHERE id = ?', 'i', $id);
+        if (mysqli_fetch_assoc(mysqli_stmt_get_result($req))) {
+            $_SESSION['famille_choisie'] = $id;
+            header('Location: parents.php');
+            exit;
+        }
+    } elseif ($action === 'ajouter_famille' && $valide) {
         lancer($db, 'INSERT INTO familles (nom) VALUES (?)', 's', $texte);
     } elseif ($action === 'modifier_famille' && $valide) {
         lancer($db, 'UPDATE familles SET nom = ? WHERE id = ?', 'si', $texte, $id);
@@ -69,6 +77,7 @@ $taches = mysqli_fetch_all(mysqli_stmt_get_result(lancer($db, 'SELECT t.id, t.ti
             <input type="hidden" name="id" value="<?= (int) $f['id'] ?>">
             <input type="text" name="texte" value="<?= e($f['nom']) ?>" maxlength="100" required>
             <button class="btn" name="action" value="modifier_famille">Modifier</button>
+            <button class="btn" name="action" value="choisir_famille">Ouvrir cette famille</button>
             <button class="btn-annuler" name="action" value="supprimer_famille">Supprimer (et ses données)</button>
         </form>
     <?php endforeach; ?>

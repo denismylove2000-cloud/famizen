@@ -16,7 +16,7 @@ Apache (par exemple avec UwAMP)
 
 Installation
 
-Cloner le dépôt dans le dossier web (www) : git clone https://github.com/TON_PSEUDO/famizen.git
+Cloner le dépôt dans le dossier web (www) : git clone  https://github.com/denismylove2000-cloud/projet2.git 
 Copier config.example.php en config.php.
 Remplir config.php : base de données, compte administrateur, SMTP.
 Démarrer Apache et MySQL.
