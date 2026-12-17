@@ -9,7 +9,7 @@ session_start([
 
 mysqli_report(MYSQLI_REPORT_OFF);
 
-$db = mysqli_connect(DB_HOST, DB_USER, DB_PASS);
+$db = @mysqli_connect(DB_HOST, DB_USER, DB_PASS);
 
 if (!$db) {
     exit('Connexion à MySQL impossible : vérifiez config.php.');
@@ -57,6 +57,7 @@ $tables = [
     ON DELETE CASCADE
 ) ENGINE=InnoDB",
 
+// Relation many-to-many entre les tâches et les enfants
 'CREATE TABLE IF NOT EXISTS affectations (
     tache_id INT NOT NULL,
     utilisateur_id INT NOT NULL,
@@ -88,13 +89,9 @@ $tables = [
 ];
 
 foreach ($tables as $sql) {
-
     if (!mysqli_query($db, $sql)) {
-
-        exit(
-            'Erreur création table : '
-            . mysqli_error($db)
-        );
+        error_log(mysqli_error($db));
+        exit('Création des tables impossible.');
     }
 }
 
@@ -104,9 +101,7 @@ $res = mysqli_query(
 );
 
 if (!$res) {
-    exit(
-        'Une ancienne table est incompatible : changez DB_NAME dans config.php.'
-    );
+    exit('Une ancienne table est incompatible : changez DB_NAME dans config.php.');
 }
 
 $installe = mysqli_num_rows($res) > 0;
@@ -117,14 +112,11 @@ if (empty($_SESSION['jeton'])) {
     $_SESSION['jeton'] = bin2hex(random_bytes(32));
 }
 
-if (
-    !$installe &&
-    $_SERVER['REQUEST_METHOD'] === 'POST'
-) {
+if (!$installe && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $jeton = $_POST['jeton'] ?? '';
-    $email = trim($_POST['email'] ?? '');
-    $mdp = $_POST['mdp'] ?? '';
+    $jeton = isset($_POST['jeton']) && is_string($_POST['jeton']) ? $_POST['jeton'] : '';
+    $email = isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '';
+    $mdp = isset($_POST['mdp']) && is_string($_POST['mdp']) ? $_POST['mdp'] : '';
 
     if (!hash_equals($_SESSION['jeton'], $jeton)) {
 
@@ -132,6 +124,7 @@ if (
 
     } elseif (
         !filter_var($email, FILTER_VALIDATE_EMAIL)
+        || strlen($email) > 190
         || strlen($mdp) < 12
         || strlen($mdp) > 72
     ) {
@@ -140,10 +133,7 @@ if (
 
     } else {
 
-        $hash = password_hash(
-            $mdp,
-            PASSWORD_DEFAULT
-        );
+        $hash = password_hash($mdp, PASSWORD_DEFAULT);
 
         $req = mysqli_prepare(
             $db,
@@ -152,19 +142,11 @@ if (
             VALUES ('Admin', ?, ?, 'parent', 1)"
         );
 
-        mysqli_stmt_bind_param(
-            $req,
-            'ss',
-            $email,
-            $hash
-        );
+        mysqli_stmt_bind_param($req, 'ss', $email, $hash);
 
         if (mysqli_stmt_execute($req)) {
-
             $installe = true;
-
         } else {
-
             $erreur = 'Cette adresse existe déjà.';
         }
     }
@@ -188,9 +170,7 @@ if (
 
     <p>
         Installation terminée.
-        <a href="index.php">
-            Accéder au site
-        </a>
+        <a href="index.php">Accéder au site</a>
     </p>
 
 <?php else: ?>
@@ -198,37 +178,18 @@ if (
     <p><?= htmlspecialchars($erreur) ?></p>
 
     <form method="post">
-
-        <input
-            type="hidden"
-            name="jeton"
-            value="<?= htmlspecialchars($_SESSION['jeton']) ?>">
-
+        <input type="hidden" name="jeton" value="<?= htmlspecialchars($_SESSION['jeton']) ?>">
         <p>
-            <label>
-                E-mail administrateur
-                <input
-                    type="email"
-                    name="email"
-                    required>
+            <label>E-mail administrateur
+                <input type="email" name="email" maxlength="190" required>
             </label>
         </p>
-
         <p>
-            <label>
-                Mot de passe (12 caractères minimum)
-                <input
-                    type="password"
-                    name="mdp"
-                    minlength="12"
-                    required>
+            <label>Mot de passe (12 caractères minimum)
+                <input type="password" name="mdp" minlength="12" maxlength="72" required>
             </label>
         </p>
-
-        <button type="submit">
-            Installer
-        </button>
-
+        <button type="submit">Installer</button>
     </form>
 
 <?php endif; ?>
